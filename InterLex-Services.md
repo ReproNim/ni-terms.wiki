@@ -3,6 +3,9 @@ Production services are available at scicrunch.org.  You can test services (espe
 
 *Note: All endpoints below reference the Beta server
 
+## Community Preferences
+Services are available to retrieve information on community preferences
+
 ### Retrieve Community Preferred Terms
 In order to filter for ReproNim specific terms you need to first retrieve the Community annotated terms
 * **Community Short Name**: The short name (abbreviation) for the community
