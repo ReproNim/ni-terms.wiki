@@ -8,14 +8,14 @@ Services are available to retrieve information on community preferences
 
 ### Retrieve Community Preferred Terms
 In order to filter for ReproNim specific terms you need to first retrieve the Community annotated terms
-* **Community Short Name**: The short name (abbreviation) for the community
+* **Community Short Name**: The short name (abbreviation) for the community (e.g. crnc)
 * **API Key**: Your API key from your SciCrunch user dashboard
 
 ~~~~
 curl -sv 'https://beta.scicrunch.org/api/1/ilx/community/terms/[Community Short Name]?key=[API Key]'
 ~~~~
 
-## Add Term Utilization Mappings
+## Term Utilization Mappings
 Services are available to denote where terms are used (e.g. in databases, datasets, etc...)
 
 ### Submit term - source mapping
@@ -28,6 +28,7 @@ Services are available to denote where terms are used (e.g. in databases, datase
 * **source_level_2**: Second level of source where match occurred 
 * **concept_id**: The CURIE ID of the matched term
 * **API Key**: Your API key from your SciCrunch user dashboard
+
 ~~~~
 curl -sv -H 'Content-type: application/json' -X POST 'https://beta.scicrunch.org/api/1/term/mappings?key=[API Key]' --data '
 {
@@ -44,9 +45,19 @@ curl -sv -H 'Content-type: application/json' -X POST 'https://beta.scicrunch.org
 ~~~~
 
 
+### Retrieve mappings by CURIE
+* **CURIE**: CURIE to search for (e.g. CHEBI:48282)
+* **API Key**: Your API key from your SciCrunch user dashboard
 
+~~~~
 # search by curie
-curl -sv 'https://beta.scicrunch.org/api/1/ilx/mappings/curie/CHEBI:48282?key=###'
+curl -sv 'https://beta.scicrunch.org/api/1/ilx/mappings/curie/[CURIE]?key=[API Key]'
+~~~~
 
-# get by matched_value
-curl -sv 'https://beta.scicrunch.org/api/1/ilx/mappings/value/cerebellum?key=###'
+### Retrieve mappings by matched value
+* **Matched Value**: Value to search for (e.g. cerebellum)
+* **API Key**: Your API key from your SciCrunch user dashboard
+
+~~~~
+curl -sv 'https://beta.scicrunch.org/api/1/ilx/mappings/value/[Matched Value]?key=[API Key]'
+~~~~
