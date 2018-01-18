@@ -1,7 +1,7 @@
 # InterLex Services
 
-_****Retrieve Community Preferred Terms****_
-:  In order to filter for ReproNim specific terms you need to first retrieve the Community annotated terms
+## Retrieve Community Preferred Terms
+In order to filter for ReproNim specific terms you need to first retrieve the Community annotated terms
 * **Community Short Name**: The short name (abbreviation) for the community
 * **API Key**: Your API key from your SciCrunch user dashboard
 
