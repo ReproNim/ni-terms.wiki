@@ -15,6 +15,31 @@ In order to filter for ReproNim specific terms you need to first retrieve the Co
 curl -sv 'https://beta.scicrunch.org/api/1/ilx/community/terms/[Community Short Name]?key=[API Key]'
 ~~~~
 
+## Elastic Search Term Search
+Pass through service to access full ElasticSearch query API.  Full reference available at [https://www.elastic.co/guide/en/elasticsearch/reference/5.1/query-dsl.html](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/query-dsl.html)
+
+### Example of a boolean query
+This query uses information from the community preference service above to return a set of preferred terms (i.e. ilx_0115066) and searches for cde's that refer to age.
+* **API Key**: Your API key from your SciCrunch user dashboard
+~~~~
+curl -XGET 'https://beta.scicrunch.org/api/1/elastic-ilx/scicrunch/term/_search?key=[API Key]' -H 'Content-Type: application/json' -d'
+{
+  "query": {
+    "bool": {
+       "must" : [
+       {  "term" : { "type" : "cde" } },
+       { "term" : { "ancestors.ilx" : "ilx_0115066" } },
+       { "multi_match" : {
+         "query":    "age", 
+         "fields": [ "label", "definition" ] 
+       } }
+	]
+    }
+  }
+}
+‘
+~~~~
+
 ## Term Utilization Mappings
 Services are available to denote where terms are used (e.g. in databases, datasets, etc...)
 
