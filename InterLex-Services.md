@@ -30,7 +30,7 @@ curl -sv 'https://beta.scicrunch.org/api/1/ilx/community/terms/scicrunch?key=[AP
 Pass through service to access full ElasticSearch query API.  Full reference available at [https://www.elastic.co/guide/en/elasticsearch/reference/5.1/query-dsl.html](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/query-dsl.html)
 
 ### Example of a boolean query
-This query uses information from the community preference service above to return a set of preferred terms (i.e. ilx_0115066) and searches for cde's that refer to age.
+This query uses information based on a set of preferred terms (i.e. tmp_0102410) and searches for cde's that refer to age.
 * **API Key**: Your API key from your SciCrunch user dashboard
 ~~~~
 curl -XGET 'https://beta.scicrunch.org/api/1/elastic-ilx/scicrunch/term/_search?key=[API Key]' -H 'Content-Type: application/json' -d'
@@ -39,7 +39,7 @@ curl -XGET 'https://beta.scicrunch.org/api/1/elastic-ilx/scicrunch/term/_search?
     "bool": {
        "must" : [
        {  "term" : { "type" : "cde" } },
-       { "term" : { "ancestors.ilx" : "ilx_0115066" } },
+       { "term" : { "ancestors.ilx" : "tmp_0102410" } },
        { "multi_match" : {
          "query":    "age", 
          "fields": [ "label", "definition" ] 
