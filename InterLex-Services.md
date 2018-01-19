@@ -11,8 +11,19 @@ In order to filter for ReproNim specific terms you need to first retrieve the Co
 * **Community Short Name**: The short name (abbreviation) for the community (e.g. crnc)
 * **API Key**: Your API key from your SciCrunch user dashboard
 
+#### Request
 ~~~~
 curl -sv 'https://beta.scicrunch.org/api/1/ilx/community/terms/[Community Short Name]?key=[API Key]'
+~~~~
+
+#### Request Example
+~~~~
+curl -sv 'https://beta.scicrunch.org/api/1/ilx/community/terms/scicrunch?key=[API Key]'
+~~~~
+
+#### Returned Value
+~~~~
+{"data":["tmp_0107497","tmp_0107423","tmp_0101839","tmp_0100612","tmp_0105405","tmp_0102514"],"success":true}
 ~~~~
 
 ## Elastic Search Term Search
